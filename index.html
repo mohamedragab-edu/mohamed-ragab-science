@@ -20,6 +20,56 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 
+  <style>
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    .modal-backdrop.active {
+      display: flex !important;
+    }
+    .modal-box {
+      background: #ffffff;
+      color: #0f172a;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+    .modal-box.modal-lg {
+      max-width: 920px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .data-table th,
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: right;
+    }
+    .data-table th {
+      background: #f8fafc;
+      font-weight: 700;
+    }
+  </style>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,7 +113,7 @@
       <button class="sidebar-link" data-target="policies" onclick="navigateTo('policies')">14. السياسات والخصوصية</button>
     </nav>
     <div class="sidebar-footer">
-      <button class="btn btn-primary btn-sm" style="width:100%;" onclick="toggleSidebar(false); openAdminModal();">دخول لوحة الإدارة</button>
+      <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="toggleSidebar(false); openAdminModal();">دخول لوحة الإدارة</button>
     </div>
   </aside>
 
@@ -71,13 +121,13 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div style="display:flex; align-items:center; gap:12px;">
-        <button class="btn btn-outline btn-sm" onclick="toggleSidebar()" aria-label="فتح القائمة">☰ القائمة</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleSidebar()" aria-label="فتح القائمة">☰ القائمة</button>
         <a href="#hero" class="brand-title" onclick="navigateTo('hero'); return false;">الأستاذ محمد رجب الطوخي</a>
       </div>
       <div class="topbar-actions">
         <a class="btn btn-wa btn-sm dynamic-wa-link" href="https://wa.me/966548097160" target="_blank" rel="noopener">واتساب</a>
-        <button class="btn btn-primary btn-sm" onclick="navigateTo('booking')">احجز حصتك</button>
-        <button class="btn btn-outline btn-sm" onclick="openAdminModal()">لوحة الإدارة</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="navigateTo('booking')">احجز حصتك</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openAdminModal()">لوحة الإدارة</button>
       </div>
     </div>
   </header>
@@ -92,8 +142,8 @@
           <p id="teacherTitleDisplay" class="hero-subtitle">معلم الفيزياء والعلوم والكيمياء وعلم البيئة والتحصيلي</p>
           <p id="teacherBioDisplay" class="hero-desc"></p>
           <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;">
-            <button class="btn btn-primary" onclick="navigateTo('library')">تصفح المكتبة التعليمية</button>
-            <button class="btn btn-outline" onclick="navigateTo('booking')">احجز حصة تجريبية أو اشتراكاً</button>
+            <button type="button" class="btn btn-primary" onclick="navigateTo('library')">تصفح المكتبة التعليمية</button>
+            <button type="button" class="btn btn-outline" onclick="navigateTo('booking')">احجز حصة تجريبية أو اشتراكاً</button>
             <a class="btn btn-wa dynamic-wa-link" href="https://wa.me/966548097160" target="_blank" rel="noopener">تواصل عبر واتساب</a>
           </div>
         </div>
@@ -324,7 +374,7 @@
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h3 id="lessonModalTitle"></h3>
-        <button class="btn btn-sm btn-outline" onclick="closeLessonModal()">✕</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeLessonModal()">✕</button>
       </div>
       <p id="lessonModalSummary" style="color:var(--text-muted); margin-bottom:8px;"></p>
       <div id="lessonModalMeta" style="font-size:12px; color:#64748b; margin-bottom:14px;"></div>
@@ -337,7 +387,7 @@
     <div class="modal-box modal-lg">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px;">
         <strong>لوحة إدارة المنصة</strong>
-        <button class="btn btn-sm btn-outline" onclick="closeAdminModal()">إغلاق ✕</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeAdminModal()">إغلاق ✕</button>
       </div>
 
       <!-- شاشة الدخول -->
@@ -363,15 +413,15 @@
       <div id="adminDashboardScreen" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
           <span id="loggedAdminInfo" style="font-weight:700; color:var(--primary-dark);"></span>
-          <button class="btn btn-sm btn-outline" onclick="logoutAdmin()">تسجيل الخروج</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="logoutAdmin()">تسجيل الخروج</button>
         </div>
 
         <div class="filters-bar">
-          <button class="filter-pill active" data-role-allow="admin,reception" onclick="switchAdminTab('adminTabBookings')">طلبات الحجز</button>
-          <button class="filter-pill" data-role-allow="admin,editor" onclick="switchAdminTab('adminTabLessons')">إدارة الدروس</button>
-          <button class="filter-pill" data-role-allow="admin" onclick="switchAdminTab('adminTabPackages')">الباقات والأسعار</button>
-          <button class="filter-pill" data-role-allow="admin,editor" onclick="switchAdminTab('adminTabTeacher')">بيانات المعلم</button>
-          <button class="filter-pill" data-role-allow="admin" onclick="switchAdminTab('adminTabTeam')">فريق العمل</button>
+          <button type="button" class="filter-pill active" data-role-allow="admin,reception" onclick="switchAdminTab('adminTabBookings')">طلبات الحجز</button>
+          <button type="button" class="filter-pill" data-role-allow="admin,editor" onclick="switchAdminTab('adminTabLessons')">إدارة الدروس</button>
+          <button type="button" class="filter-pill" data-role-allow="admin" onclick="switchAdminTab('adminTabPackages')">الباقات والأسعار</button>
+          <button type="button" class="filter-pill" data-role-allow="admin,editor" onclick="switchAdminTab('adminTabTeacher')">بيانات المعلم</button>
+          <button type="button" class="filter-pill" data-role-allow="admin" onclick="switchAdminTab('adminTabTeam')">فريق العمل</button>
         </div>
 
         <div id="adminTabBookings" class="admin-tab-panel" data-role-allow="admin,reception">
