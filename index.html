@@ -70,6 +70,56 @@
     }
   </style>
 
+  <style>
+    .sidebar {
+      background: linear-gradient(180deg, #072540 0%, #0b3559 100%);
+      color: #f8fafc;
+      box-shadow: -8px 0 30px rgba(2, 12, 27, 0.35);
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06) !important;
+      color: #f1f5f9 !important;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: right;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .sidebar-link:hover {
+      background: rgba(255, 255, 255, 0.15) !important;
+      color: #ffffff !important;
+      border-color: rgba(251, 191, 36, 0.55);
+      transform: translateX(-4px) scale(1.02);
+    }
+    .sidebar-link:active {
+      transform: translateX(-4px) scale(1.04);
+      background: rgba(245, 158, 11, 0.25) !important;
+      color: #fde68a !important;
+    }
+    .sidebar-link.active {
+      background: rgba(245, 158, 11, 0.2) !important;
+      color: #fbbf24 !important;
+      border-color: #fbbf24;
+      font-weight: 700;
+      transform: translateX(-3px) scale(1.02);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -94,23 +144,23 @@
         <strong style="font-size:16px;">الأستاذ محمد رجب الطوخي</strong>
         <div style="font-size:12px; opacity:0.8;">منصة الفيزياء والعلوم</div>
       </div>
-      <button class="btn btn-sm btn-outline" onclick="toggleSidebar(false)" aria-label="إغلاق القائمة">✕</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="toggleSidebar(false)" aria-label="إغلاق القائمة">✕</button>
     </div>
     <nav class="sidebar-nav">
-      <button class="sidebar-link active" data-target="hero" onclick="navigateTo('hero')">1. الرئيسية والتعريف</button>
-      <button class="sidebar-link" data-target="about" onclick="navigateTo('about')">2. السيرة والخبرة والمنهجية</button>
-      <button class="sidebar-link" data-target="library" onclick="navigateTo('library')">3. المكتبة التعليمية والوحدات</button>
-      <button class="sidebar-link" data-target="packages" onclick="navigateTo('packages')">4. الاشتراكات والباقات</button>
-      <button class="sidebar-link" data-target="booking" onclick="navigateTo('booking')">5. حجز الحصص والاستفسارات</button>
-      <button class="sidebar-link" data-target="wonders" onclick="navigateTo('wonders')">6. عجائب الفيزياء والظواهر</button>
-      <button class="sidebar-link" data-target="scientists" onclick="navigateTo('scientists')">7. العلماء العرب والمسلمون</button>
-      <button class="sidebar-link" data-target="articles" onclick="navigateTo('articles')">8. المقالات والتجارب والمحاضرات</button>
-      <button class="sidebar-link" data-target="achievements" onclick="navigateTo('achievements')">9. الإنجازات والأثر التعليمي</button>
-      <button class="sidebar-link" data-target="works" onclick="navigateTo('works')">10. المؤلفات والأدلة والملخصات</button>
-      <button class="sidebar-link" data-target="teacheron" onclick="navigateTo('teacheron')">11. ملف المعلم على TeacherOn</button>
-      <button class="sidebar-link" data-target="faq" onclick="navigateTo('faq')">12. الأسئلة الشائعة</button>
-      <button class="sidebar-link" data-target="contact" onclick="navigateTo('contact')">13. التواصل المباشر</button>
-      <button class="sidebar-link" data-target="policies" onclick="navigateTo('policies')">14. السياسات والخصوصية</button>
+      <button type="button" class="sidebar-link active" data-target="hero" onclick="navigateTo('hero')">1. الرئيسية والتعريف</button>
+      <button type="button" class="sidebar-link" data-target="about" onclick="navigateTo('about')">2. السيرة والخبرة والمنهجية</button>
+      <button type="button" class="sidebar-link" data-target="library" onclick="navigateTo('library')">3. المكتبة التعليمية والوحدات</button>
+      <button type="button" class="sidebar-link" data-target="packages" onclick="navigateTo('packages')">4. الاشتراكات والباقات</button>
+      <button type="button" class="sidebar-link" data-target="booking" onclick="navigateTo('booking')">5. حجز الحصص والاستفسارات</button>
+      <button type="button" class="sidebar-link" data-target="wonders" onclick="navigateTo('wonders')">6. عجائب الفيزياء والظواهر</button>
+      <button type="button" class="sidebar-link" data-target="scientists" onclick="navigateTo('scientists')">7. العلماء العرب والمسلمون</button>
+      <button type="button" class="sidebar-link" data-target="articles" onclick="navigateTo('articles')">8. المقالات والتجارب والمحاضرات</button>
+      <button type="button" class="sidebar-link" data-target="achievements" onclick="navigateTo('achievements')">9. الإنجازات والأثر التعليمي</button>
+      <button type="button" class="sidebar-link" data-target="works" onclick="navigateTo('works')">10. المؤلفات والأدلة والملخصات</button>
+      <button type="button" class="sidebar-link" data-target="teacheron" onclick="navigateTo('teacheron')">11. ملف المعلم على TeacherOn</button>
+      <button type="button" class="sidebar-link" data-target="faq" onclick="navigateTo('faq')">12. الأسئلة الشائعة</button>
+      <button type="button" class="sidebar-link" data-target="contact" onclick="navigateTo('contact')">13. التواصل المباشر</button>
+      <button type="button" class="sidebar-link" data-target="policies" onclick="navigateTo('policies')">14. السياسات والخصوصية</button>
     </nav>
     <div class="sidebar-footer">
       <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="toggleSidebar(false); openAdminModal();">دخول لوحة الإدارة</button>
@@ -252,279 +302,4 @@
               </div>
             </div>
             <div class="form-group">
-              <label class="form-label" for="bkNotes">ملاحظات إضافية أو أهداف الطالب</label>
-              <textarea id="bkNotes" class="form-control" rows="3" placeholder="اكتب أي تفاصيل تساعدنا في تجهيز الحصة المناسبة..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">إرسال طلب الحجز الآن</button>
-          </form>
-          <div id="bookingConfirmation" style="display:none;"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. عجائب الفيزياء والظواهر -->
-    <section id="wonders" class="section">
-      <div class="container">
-        <h2 class="section-title">عجائب الفيزياء والظواهر العلمية</h2>
-        <p class="section-subtitle">ظواهر ومفاهيم علمية مشوقة تربط القوانين بالحياة اليومية.</p>
-        <div id="wondersGrid" class="grid-3"></div>
-      </div>
-    </section>
-
-    <!-- 7. العلماء العرب والمسلمون -->
-    <section id="scientists" class="section section-alt">
-      <div class="container">
-        <h2 class="section-title">العلماء العرب والمسلمون</h2>
-        <p class="section-subtitle">إسهامات رواد العلم الذين وضعوا أسس الفيزياء والضوء والمنهج التجريبي.</p>
-        <div id="scientistsGrid" class="grid-2"></div>
-      </div>
-    </section>
-
-    <!-- 8. المقالات والتجارب والمحاضرات -->
-    <section id="articles" class="section">
-      <div class="container">
-        <h2 class="section-title">المقالات والتجارب العملية والمحاضرات</h2>
-        <div id="articleFilters" class="filters-bar"></div>
-        <div class="form-group" style="max-width:420px; margin-bottom:20px;">
-          <input id="articleSearchInput" class="form-control" type="search" oninput="renderArticles()" placeholder="ابحث بعنوان مقال أو تجربة..." />
-        </div>
-        <div id="articlesGrid" class="grid-2"></div>
-      </div>
-    </section>
-
-    <!-- 9. الإنجازات والأثر التعليمي -->
-    <section id="achievements" class="section section-alt">
-      <div class="container">
-        <h2 class="section-title">الإنجازات والأثر التعليمي</h2>
-        <div id="teacherAchievementsBox" class="card editable-placeholder"></div>
-      </div>
-    </section>
-
-    <!-- 10. المؤلفات والأدلة والملخصات -->
-    <section id="works" class="section">
-      <div class="container">
-        <h2 class="section-title">المؤلفات والأدلة والملخصات</h2>
-        <div id="teacherWorksBox" class="card editable-placeholder"></div>
-      </div>
-    </section>
-
-    <!-- 11. ملف المعلم على TeacherOn -->
-    <section id="teacheron" class="section section-alt">
-      <div class="container">
-        <div class="card" style="text-align:center; padding:32px;">
-          <h2 class="section-title" style="margin-bottom:10px;">ملف المعلم على TeacherOn</h2>
-          <p style="color:var(--text-muted); max-width:620px; margin:0 auto 20px;">يمكنك الاطلاع على ملف التدريس والتقييمات والخبرات المعتمدة للأستاذ محمد رجب الطوخي عبر منصة TeacherOn.</p>
-          <a class="btn btn-primary dynamic-teacheron-link" href="#" target="_blank" rel="noopener">زيارة الملف على TeacherOn</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 12. الأسئلة الشائعة -->
-    <section id="faq" class="section">
-      <div class="container">
-        <h2 class="section-title">الأسئلة الشائعة</h2>
-        <div class="grid-2">
-          <div class="card">
-            <h3>هل توجد حصص أو دروس مجانية قبل الاشتراك؟</h3>
-            <p style="color:var(--text-muted); margin-top:8px;">نعم، تتوفر دروس نموذجية مجانية داخل المكتبة التعليمية بالإضافة إلى إمكانية طلب حصة تجريبية أو استشارة لتحديد المستوى.</p>
-          </div>
-          <div class="card">
-            <h3>كيف يتم تأكيد موعد الحصة بعد إرسال الطلب؟</h3>
-            <p style="color:var(--text-muted); margin-top:8px;">يُسجل طلبك فوراً في نظام الإدارة ويقوم فريق الاستقبال بالتواصل معك عبر واتساب أو الهاتف لتأكيد الموعد المناسب.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 13. التواصل المباشر -->
-    <section id="contact" class="section section-alt">
-      <div class="container">
-        <h2 class="section-title">التواصل المباشر</h2>
-        <div class="grid-3">
-          <div class="card">
-            <h3>واتساب</h3>
-            <p id="waNumberText" style="margin:8px 0 14px; font-weight:700;"></p>
-            <a class="btn btn-wa btn-sm dynamic-wa-link" href="https://wa.me/966548097160" target="_blank" rel="noopener">مراسلة واتساب</a>
-          </div>
-          <div class="card">
-            <h3>الهاتف</h3>
-            <p id="phoneNumberText" style="margin-top:8px; font-weight:700;"></p>
-          </div>
-          <div class="card">
-            <h3>البريد الإلكتروني</h3>
-            <p id="emailText" style="margin-top:8px; font-weight:700;"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 14. السياسات والخصوصية -->
-    <section id="policies" class="section">
-      <div class="container">
-        <h2 class="section-title">السياسات والخصوصية</h2>
-        <div class="card">
-          <p style="color:var(--text-muted);">تُستخدم البيانات المدخلة في نماذج الحجز والاستفسار لأغراض التواصل التعليمي وتنظيم المواعيد فقط. جميع الحقوق محفوظة لمنصة الأستاذ محمد رجب الطوخي التعليمية.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- نافذة معاينة الدرس المجاني -->
-  <div id="lessonModal" class="modal-backdrop" onclick="if(event.target===this) closeLessonModal()">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 id="lessonModalTitle"></h3>
-        <button type="button" class="btn btn-sm btn-outline" onclick="closeLessonModal()">✕</button>
-      </div>
-      <p id="lessonModalSummary" style="color:var(--text-muted); margin-bottom:8px;"></p>
-      <div id="lessonModalMeta" style="font-size:12px; color:#64748b; margin-bottom:14px;"></div>
-      <div id="lessonModalVideo"></div>
-    </div>
-  </div>
-
-  <!-- نافذة لوحة الإدارة -->
-  <div id="adminModal" class="modal-backdrop" onclick="if(event.target===this) closeAdminModal()">
-    <div class="modal-box modal-lg">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px;">
-        <strong>لوحة إدارة المنصة</strong>
-        <button type="button" class="btn btn-sm btn-outline" onclick="closeAdminModal()">إغلاق ✕</button>
-      </div>
-
-      <!-- شاشة الدخول -->
-      <div id="adminLoginScreen">
-        <form onsubmit="handleAdminLogin(event)" style="max-width:420px; margin:0 auto;">
-          <div class="form-group">
-            <label class="form-label" for="adminRoleSelect">اختر الصلاحية</label>
-            <select id="adminRoleSelect" class="form-control">
-              <option value="admin">مدير المنصة (Admin)</option>
-              <option value="reception">فريق الاستقبال (Reception)</option>
-              <option value="editor">محرر المحتوى (Editor)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="adminPassInput">رمز الدخول</label>
-            <input id="adminPassInput" class="form-control" type="password" required placeholder="أدخل رمز الدخول (4 أحرف أو أكثر)" />
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">دخول اللوحة</button>
-        </form>
-      </div>
-
-      <!-- لوحة التحكم بعد الدخول -->
-      <div id="adminDashboardScreen" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-          <span id="loggedAdminInfo" style="font-weight:700; color:var(--primary-dark);"></span>
-          <button type="button" class="btn btn-sm btn-outline" onclick="logoutAdmin()">تسجيل الخروج</button>
-        </div>
-
-        <div class="filters-bar">
-          <button type="button" class="filter-pill active" data-role-allow="admin,reception" onclick="switchAdminTab('adminTabBookings')">طلبات الحجز</button>
-          <button type="button" class="filter-pill" data-role-allow="admin,editor" onclick="switchAdminTab('adminTabLessons')">إدارة الدروس</button>
-          <button type="button" class="filter-pill" data-role-allow="admin" onclick="switchAdminTab('adminTabPackages')">الباقات والأسعار</button>
-          <button type="button" class="filter-pill" data-role-allow="admin,editor" onclick="switchAdminTab('adminTabTeacher')">بيانات المعلم</button>
-          <button type="button" class="filter-pill" data-role-allow="admin" onclick="switchAdminTab('adminTabTeam')">فريق العمل</button>
-        </div>
-
-        <div id="adminTabBookings" class="admin-tab-panel" data-role-allow="admin,reception">
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>الرقم / التاريخ</th>
-                  <th>الطالب</th>
-                  <th>المادة والخدمة</th>
-                  <th>الحالة</th>
-                </tr>
-              </thead>
-              <tbody id="adminBookingsBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="adminTabLessons" class="admin-tab-panel" style="display:none;" data-role-allow="admin,editor">
-          <form onsubmit="handleAddLesson(event)" class="card" style="margin-bottom:18px;">
-            <h4 style="margin-bottom:12px;">إضافة درس جديد</h4>
-            <div class="grid-2">
-              <div class="form-group">
-                <label class="form-label" for="newLessonCourseSelect">المادة</label>
-                <select id="newLessonCourseSelect" class="form-control"></select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="newLessonUnitTitle">اسم الوحدة</label>
-                <input id="newLessonUnitTitle" class="form-control" type="text" placeholder="مثال: الوحدة الأولى - الحركة" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="newLessonTitle">عنوان الدرس</label>
-                <input id="newLessonTitle" class="form-control" type="text" required placeholder="مثال: السرعة المتجهة" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="newLessonDuration">المدة</label>
-                <input id="newLessonDuration" class="form-control" type="text" placeholder="40 دقيقة" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="newLessonFree">نوع الوصول</label>
-                <select id="newLessonFree" class="form-control">
-                  <option value="true">مجاني</option>
-                  <option value="false">مدفوع (للمشتركين)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="newLessonVideo">رابط الفيديو (Embed URL اختياري)</label>
-                <input id="newLessonVideo" class="form-control" type="url" placeholder="https://www.youtube.com/embed/..." />
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="newLessonSummary">ملخص الدرس</label>
-              <textarea id="newLessonSummary" class="form-control" rows="2" placeholder="نبذة مختصرة عن الدرس..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary btn-sm">إضافة الدرس</button>
-          </form>
-          <div id="adminLessonsList"></div>
-        </div>
-
-        <div id="adminTabPackages" class="admin-tab-panel" style="display:none;" data-role-allow="admin">
-          <div id="adminPackagesList"></div>
-        </div>
-
-        <div id="adminTabTeacher" class="admin-tab-panel" style="display:none;" data-role-allow="admin,editor">
-          <form onsubmit="handleSaveTeacherSettings(event)">
-            <div class="grid-2">
-              <div class="form-group">
-                <label class="form-label" for="admTeacherName">الاسم</label>
-                <input id="admTeacherName" class="form-control" type="text" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="admTeacherTitle">المسمى</label>
-                <input id="admTeacherTitle" class="form-control" type="text" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="admTeacherAvatar">رابط الصورة الشخصية</label>
-                <input id="admTeacherAvatar" class="form-control" type="text" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="admTeacherWa">رقم واتساب الدولي (بدون + أو 00)</label>
-                <input id="admTeacherWa" class="form-control" type="text" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="admTeacherBio">نبذة تعريفية</label>
-              <textarea id="admTeacherBio" class="form-control" rows="2"></textarea>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="admTeacherAchievements">الإنجازات والأثر التعليمي</label>
-              <textarea id="admTeacherAchievements" class="form-control" rows="2"></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary btn-sm">حفظ التعديلات</button>
-          </form>
-        </div>
-
-        <div id="adminTabTeam" class="admin-tab-panel" style="display:none;" data-role-allow="admin">
-          <div id="adminTeamList"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="data.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+              <label class="form-label" for="bkNotes">ملاحظات إضافية أو أهداف
