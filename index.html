@@ -33,7 +33,7 @@
       overflow-y: auto;
     }
     .modal-backdrop.active {
-      display: flex !important;
+      display: flex;
     }
     .modal-box {
       background: #ffffff;
@@ -68,6 +68,55 @@
       background: #f8fafc;
       font-weight: 700;
     }
+
+    .sidebar {
+      background: linear-gradient(180deg, #072540 0%, #0b3559 100%);
+      color: #f8fafc;
+      box-shadow: -8px 0 30px rgba(2, 12, 27, 0.35);
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: right;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sidebar-link:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-color: rgba(251, 191, 36, 0.6);
+      transform: translateX(-4px) scale(1.02);
+    }
+    .sidebar-link:active {
+      background: rgba(245, 158, 11, 0.28);
+      color: #fde68a;
+      border-color: #fbbf24;
+      transform: translateX(-4px) scale(1.04);
+    }
+    .sidebar-link.active {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fbbf24;
+      border-color: #fbbf24;
+      font-weight: 700;
+      transform: translateX(-3px) scale(1.02);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
   </style>
 
   <script type="application/ld+json">
@@ -94,23 +143,23 @@
         <strong style="font-size:16px;">الأستاذ محمد رجب الطوخي</strong>
         <div style="font-size:12px; opacity:0.8;">منصة الفيزياء والعلوم</div>
       </div>
-      <button class="btn btn-sm btn-outline" onclick="toggleSidebar(false)" aria-label="إغلاق القائمة">✕</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="toggleSidebar(false)" aria-label="إغلاق القائمة">✕</button>
     </div>
     <nav class="sidebar-nav">
-      <button class="sidebar-link active" data-target="hero" onclick="navigateTo('hero')">1. الرئيسية والتعريف</button>
-      <button class="sidebar-link" data-target="about" onclick="navigateTo('about')">2. السيرة والخبرة والمنهجية</button>
-      <button class="sidebar-link" data-target="library" onclick="navigateTo('library')">3. المكتبة التعليمية والوحدات</button>
-      <button class="sidebar-link" data-target="packages" onclick="navigateTo('packages')">4. الاشتراكات والباقات</button>
-      <button class="sidebar-link" data-target="booking" onclick="navigateTo('booking')">5. حجز الحصص والاستفسارات</button>
-      <button class="sidebar-link" data-target="wonders" onclick="navigateTo('wonders')">6. عجائب الفيزياء والظواهر</button>
-      <button class="sidebar-link" data-target="scientists" onclick="navigateTo('scientists')">7. العلماء العرب والمسلمون</button>
-      <button class="sidebar-link" data-target="articles" onclick="navigateTo('articles')">8. المقالات والتجارب والمحاضرات</button>
-      <button class="sidebar-link" data-target="achievements" onclick="navigateTo('achievements')">9. الإنجازات والأثر التعليمي</button>
-      <button class="sidebar-link" data-target="works" onclick="navigateTo('works')">10. المؤلفات والأدلة والملخصات</button>
-      <button class="sidebar-link" data-target="teacheron" onclick="navigateTo('teacheron')">11. ملف المعلم على TeacherOn</button>
-      <button class="sidebar-link" data-target="faq" onclick="navigateTo('faq')">12. الأسئلة الشائعة</button>
-      <button class="sidebar-link" data-target="contact" onclick="navigateTo('contact')">13. التواصل المباشر</button>
-      <button class="sidebar-link" data-target="policies" onclick="navigateTo('policies')">14. السياسات والخصوصية</button>
+      <button type="button" class="sidebar-link active" data-target="hero" onclick="navigateTo('hero')">1. الرئيسية والتعريف</button>
+      <button type="button" class="sidebar-link" data-target="about" onclick="navigateTo('about')">2. السيرة والخبرة والمنهجية</button>
+      <button type="button" class="sidebar-link" data-target="library" onclick="navigateTo('library')">3. المكتبة التعليمية والوحدات</button>
+      <button type="button" class="sidebar-link" data-target="packages" onclick="navigateTo('packages')">4. الاشتراكات والباقات</button>
+      <button type="button" class="sidebar-link" data-target="booking" onclick="navigateTo('booking')">5. حجز الحصص والاستفسارات</button>
+      <button type="button" class="sidebar-link" data-target="wonders" onclick="navigateTo('wonders')">6. عجائب الفيزياء والظواهر</button>
+      <button type="button" class="sidebar-link" data-target="scientists" onclick="navigateTo('scientists')">7. العلماء العرب والمسلمون</button>
+      <button type="button" class="sidebar-link" data-target="articles" onclick="navigateTo('articles')">8. المقالات والتجارب والمحاضرات</button>
+      <button type="button" class="sidebar-link" data-target="achievements" onclick="navigateTo('achievements')">9. الإنجازات والأثر التعليمي</button>
+      <button type="button" class="sidebar-link" data-target="works" onclick="navigateTo('works')">10. المؤلفات والأدلة والملخصات</button>
+      <button type="button" class="sidebar-link" data-target="teacheron" onclick="navigateTo('teacheron')">11. ملف المعلم على TeacherOn</button>
+      <button type="button" class="sidebar-link" data-target="faq" onclick="navigateTo('faq')">12. الأسئلة الشائعة</button>
+      <button type="button" class="sidebar-link" data-target="contact" onclick="navigateTo('contact')">13. التواصل المباشر</button>
+      <button type="button" class="sidebar-link" data-target="policies" onclick="navigateTo('policies')">14. السياسات والخصوصية</button>
     </nav>
     <div class="sidebar-footer">
       <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="toggleSidebar(false); openAdminModal();">دخول لوحة الإدارة</button>
