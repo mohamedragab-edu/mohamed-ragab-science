@@ -533,4 +533,4 @@ function renderAll() {
   renderArticles();
 }
 
-document.addEventListener("DOMContentLoaded", renderAll);
+document.addEventListener("DOMContentLoaded", renderAll);?admin=1
