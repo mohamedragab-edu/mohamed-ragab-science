@@ -21,12 +21,14 @@ function savePlatformData() {
     console.warn("تعذر الحفظ المحلي:", e);
   }
   renderAll();
+  initAdminAccessByUrl();
 }
 
 // 1. القائمة الجانبية والتنقل
 function toggleSidebar(forceState) {
   const sidebar = document.getElementById("sidebar");
   const overlay = document.getElementById("sidebarOverlay");
+  if (!sidebar || !overlay) return;
   const shouldOpen = typeof forceState === "boolean" ? forceState : !sidebar.classList.contains("active");
   sidebar.classList.toggle("active", shouldOpen);
   overlay.classList.toggle("active", shouldOpen);
@@ -46,28 +48,30 @@ function navigateTo(sectionId) {
 // 2. عرض بيانات المعلم
 function renderTeacherProfile() {
   const t = platformData.teacher;
-  document.getElementById("teacherAvatarImg").src = t.avatarUrl;
-  document.getElementById("teacherNameDisplay").textContent = t.name;
-  document.getElementById("teacherTitleDisplay").textContent = t.title;
-  document.getElementById("teacherBioDisplay").textContent = t.bio;
-  document.getElementById("teacherSpecialtiesDisplay").textContent = t.specialties;
-  document.getElementById("teacherPhilosophyDisplay").textContent = t.philosophy;
-  document.getElementById("teacherAchievementsBox").textContent = t.achievementsPlaceholder;
-  document.getElementById("teacherWorksBox").textContent = t.worksPlaceholder;
-  document.getElementById("waNumberText").textContent = t.whatsappDisplay;
-  document.getElementById("phoneNumberText").textContent = t.phoneDisplay;
-  document.getElementById("emailText").textContent = t.email;
+  const avatarEl = document.getElementById("teacherAvatarImg");
+  if (avatarEl) avatarEl.src = t.avatarUrl;
+  if (document.getElementById("teacherNameDisplay")) document.getElementById("teacherNameDisplay").textContent = t.name;
+  if (document.getElementById("teacherTitleDisplay")) document.getElementById("teacherTitleDisplay").textContent = t.title;
+  if (document.getElementById("teacherBioDisplay")) document.getElementById("teacherBioDisplay").textContent = t.bio;
+  if (document.getElementById("teacherSpecialtiesDisplay")) document.getElementById("teacherSpecialtiesDisplay").textContent = t.specialties;
+  if (document.getElementById("teacherPhilosophyDisplay")) document.getElementById("teacherPhilosophyDisplay").textContent = t.philosophy;
+  if (document.getElementById("teacherAchievementsBox")) document.getElementById("teacherAchievementsBox").textContent = t.achievementsPlaceholder;
+  if (document.getElementById("teacherWorksBox")) document.getElementById("teacherWorksBox").textContent = t.worksPlaceholder;
+  if (document.getElementById("waNumberText")) document.getElementById("waNumberText").textContent = t.whatsappDisplay;
+  if (document.getElementById("phoneNumberText")) document.getElementById("phoneNumberText").textContent = t.phoneDisplay;
+  if (document.getElementById("emailText")) document.getElementById("emailText").textContent = t.email;
 
   const waMessage = encodeURIComponent("السلام عليكم أ. محمد، أرغب في الاستفسار أو حجز حصة (أونلاين أو حضوري).");
   const waUrl = `https://wa.me/${t.whatsapp}?text=${waMessage}`;
-  document.querySelectorAll(".dynamic-wa-link").forEach(el => el.href = waUrl);
-  document.querySelectorAll(".dynamic-teacheron-link").forEach(el => el.href = t.teacherOnUrl);
+  document.querySelectorAll(".dynamic-wa-link").forEach(el => { el.href = waUrl; });
+  document.querySelectorAll(".dynamic-teacheron-link").forEach(el => { el.href = t.teacherOnUrl; });
 }
 
 // 3. المكتبة التعليمية والوحدات والدروس
 function renderLibrary() {
   const filterWrap = document.getElementById("libraryFilters");
   const container = document.getElementById("libraryContainer");
+  if (!filterWrap || !container) return;
 
   const filters = [{ id: "all", label: "جميع المواد والمراحل" }, ...platformData.courses.map(c => ({ id: c.id, label: c.title }))];
   filterWrap.innerHTML = filters.map(f => `
@@ -134,7 +138,6 @@ function openLessonPreview(courseId, unitId, lessonId) {
   const lesson = unit?.lessons.find(l => l.id === lessonId);
   if (!lesson) return;
 
-  // التحقق الأمني: لا يُفتح محتوى الدرس المدفوع في المعاينة المفتوحة
   if (!lesson.isFree) {
     alert("هذا الدرس مخصص للمشتركين. يرجى اختيار باقة اشتراك أو حجز حصة.");
     navigateTo("packages");
@@ -162,6 +165,7 @@ function closeLessonModal() {
 function renderPackages() {
   const grid = document.getElementById("packagesGrid");
   const bookingSelect = document.getElementById("bookingPackage");
+  if (!grid) return;
 
   grid.innerHTML = platformData.packages.map(pkg => {
     const savings = pkg.originalPrice > pkg.price ? pkg.originalPrice - pkg.price : 0;
@@ -258,33 +262,43 @@ function handleBookingSubmit(event) {
 
 // 6. عجائب الفيزياء والعلماء العرب والمقالات
 function renderWondersAndScientists() {
-  document.getElementById("wondersGrid").innerHTML = platformData.wonders.map(w => `
-    <div class="card">
-      <span class="badge badge-free" style="background:#fef3c7; color:#92400e;">${w.type}</span>
-      <h3 style="margin-top:10px; color:var(--primary-dark);">${w.title}</h3>
-      <p style="font-size:14px; color:var(--text-muted); margin-top:6px;">${w.text}</p>
-    </div>
-  `).join("");
-
-  document.getElementById("scientistsGrid").innerHTML = platformData.arabScientists.map(s => `
-    <div class="card">
-      <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;">
-        <img src="${s.avatar}" alt="${s.name}" style="width:64px; height:64px; border-radius:50%; border:2px solid var(--accent);" />
-        <div>
-          <h3 style="color:var(--primary-dark);">${s.name}</h3>
-          <span style="font-size:12px; color:var(--primary); font-weight:700;">${s.era} | ${s.field}</span>
-        </div>
+  const wondersEl = document.getElementById("wondersGrid");
+  const scientistsEl = document.getElementById("scientistsGrid");
+  if (wondersEl) {
+    wondersEl.innerHTML = platformData.wonders.map(w => `
+      <div class="card">
+        <span class="badge badge-free" style="background:#fef3c7; color:#92400e;">${w.type}</span>
+        <h3 style="margin-top:10px; color:var(--primary-dark);">${w.title}</h3>
+        <p style="font-size:14px; color:var(--text-muted); margin-top:6px;">${w.text}</p>
       </div>
-      <p style="font-size:14px; margin-bottom:8px;"><strong>نبذة:</strong> ${s.bio}</p>
-      <p style="font-size:14px; margin-bottom:8px;"><strong>أبرز الاكتشافات:</strong> ${s.discoveries}</p>
-      <p style="font-size:12px; color:var(--text-muted);"><strong>المراجع:</strong> ${s.references}</p>
-    </div>
-  `).join("");
+    `).join("");
+  }
+
+  if (scientistsEl) {
+    scientistsEl.innerHTML = platformData.arabScientists.map(s => `
+      <div class="card">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;">
+          <img src="${s.avatar}" alt="${s.name}" style="width:64px; height:64px; border-radius:50%; border:2px solid var(--accent);" />
+          <div>
+            <h3 style="color:var(--primary-dark);">${s.name}</h3>
+            <span style="font-size:12px; color:var(--primary); font-weight:700;">${s.era} | ${s.field}</span>
+          </div>
+        </div>
+        <p style="font-size:14px; margin-bottom:8px;"><strong>نبذة:</strong> ${s.bio}</p>
+        <p style="font-size:14px; margin-bottom:8px;"><strong>أبرز الاكتشافات:</strong> ${s.discoveries}</p>
+        <p style="font-size:12px; color:var(--text-muted);"><strong>المراجع:</strong> ${s.references}</p>
+      </div>
+    `).join("");
+  }
 }
 
 function renderArticles() {
+  const filtersEl = document.getElementById("articleFilters");
+  const gridEl = document.getElementById("articlesGrid");
+  if (!filtersEl || !gridEl) return;
+
   const categories = ["all", "المقالات التعليمية", "المقالات العلمية", "التجارب العملية", "المحاضرات المسجلة"];
-  document.getElementById("articleFilters").innerHTML = categories.map(cat => `
+  filtersEl.innerHTML = categories.map(cat => `
     <button class="filter-pill ${selectedArticleFilter === cat ? "active" : ""}" onclick="setArticleFilter('${cat}')">
       ${cat === "all" ? "الكل" : cat}
     </button>
@@ -297,7 +311,7 @@ function renderArticles() {
     return matchCat && matchText;
   });
 
-  document.getElementById("articlesGrid").innerHTML = filtered.map(a => `
+  gridEl.innerHTML = filtered.map(a => `
     <div class="card">
       <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:8px;">
         <span class="badge badge-free" style="background:#e0f2fe; color:#0369a1;">${a.category}</span>
@@ -317,19 +331,21 @@ function setArticleFilter(cat) {
 
 // 7. لوحة تحكم الإدارة والصلاحيات
 function openAdminModal() {
-  document.getElementById("adminModal").classList.add("active");
+  const modal = document.getElementById("adminModal");
+  if (!modal) return;
+  modal.classList.add("active");
   renderAdminView();
 }
 
 function closeAdminModal() {
-  document.getElementById("adminModal").classList.remove("active");
+  const modal = document.getElementById("adminModal");
+  if (modal) modal.classList.remove("active");
 }
 
 function handleAdminLogin(e) {
   e.preventDefault();
   const role = document.getElementById("adminRoleSelect").value;
   const pass = document.getElementById("adminPassInput").value;
-  // تنبيه أمني: في بيئة الإنتاج يتم التحقق عبر Supabase Auth وليس كلمة مرور محلية
   if (!pass || pass.length < 4) {
     alert("يرجى إدخال رمز الدخول التجريبي (4 أحرف أو أرقام على الأقل).");
     return;
@@ -347,6 +363,7 @@ function logoutAdmin() {
 function renderAdminView() {
   const loginBox = document.getElementById("adminLoginScreen");
   const dashBox = document.getElementById("adminDashboardScreen");
+  if (!loginBox || !dashBox) return;
 
   if (!currentAdminUser) {
     loginBox.style.display = "block";
@@ -358,7 +375,6 @@ function renderAdminView() {
   dashBox.style.display = "block";
   document.getElementById("loggedAdminInfo").textContent = `${currentAdminUser.name} — ${currentAdminUser.roleLabel}`;
 
-  // تطبيق الصلاحيات بدقة
   const role = currentAdminUser.role;
   document.querySelectorAll("[data-role-allow]").forEach(el => {
     const allowed = el.getAttribute("data-role-allow").split(",");
@@ -373,13 +389,14 @@ function renderAdminView() {
 }
 
 function switchAdminTab(tabId) {
-  document.querySelectorAll(".admin-tab-panel").forEach(p => p.style.display = "none");
+  document.querySelectorAll(".admin-tab-panel").forEach(p => { p.style.display = "none"; });
   const target = document.getElementById(tabId);
   if (target) target.style.display = "block";
 }
 
 function renderAdminBookings() {
   const tbody = document.getElementById("adminBookingsBody");
+  if (!tbody) return;
   tbody.innerHTML = platformData.bookings.map((b, idx) => `
     <tr>
       <td><strong>${b.id}</strong><br><small>${b.createdAt}</small></td>
@@ -405,6 +422,7 @@ function updateBookingStatus(index, newStatus) {
 function renderAdminLessons() {
   const wrap = document.getElementById("adminLessonsList");
   const courseSelect = document.getElementById("newLessonCourseSelect");
+  if (!wrap || !courseSelect) return;
 
   courseSelect.innerHTML = platformData.courses.map(c => `<option value="${c.id}">${c.title}</option>`).join("");
 
@@ -479,6 +497,7 @@ function handleAddLesson(e) {
 
 function renderAdminPackages() {
   const wrap = document.getElementById("adminPackagesList");
+  if (!wrap) return;
   wrap.innerHTML = platformData.packages.map((p, idx) => `
     <div style="display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:8px; align-items:center; margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:8px;">
       <input class="form-control" value="${p.name}" onchange="updatePackageField(${idx}, 'name', this.value)" />
@@ -496,6 +515,7 @@ function updatePackageField(idx, field, val) {
 
 function renderAdminTeacherForm() {
   const t = platformData.teacher;
+  if (!document.getElementById("admTeacherName")) return;
   document.getElementById("admTeacherName").value = t.name;
   document.getElementById("admTeacherTitle").value = t.title;
   document.getElementById("admTeacherBio").value = t.bio;
@@ -517,13 +537,41 @@ function handleSaveTeacherSettings(e) {
 }
 
 function renderAdminTeam() {
-  document.getElementById("adminTeamList").innerHTML = platformData.team.map(m => `
+  const el = document.getElementById("adminTeamList");
+  if (!el) return;
+  el.innerHTML = platformData.team.map(m => `
     <div style="padding:8px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between;">
       <span><strong>${m.name}</strong> (${m.email})</span>
       <span class="badge badge-free">${m.roleLabel}</span>
     </div>
   `).join("");
 }
+
+// 8. الوصول السري لصفحة الإدارة عبر ?admin=1 أو اختصار Ctrl+Shift+A
+function initAdminAccessByUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const isAdminLink = params.get("admin") === "1";
+
+  if (isAdminLink) {
+    const actionsBar = document.querySelector(".topbar-actions");
+    if (actionsBar && !document.getElementById("dynamicAdminBtn")) {
+      const btn = document.createElement("button");
+      btn.id = "dynamicAdminBtn";
+      btn.className = "btn btn-outline btn-sm";
+      btn.textContent = "لوحة الإدارة";
+      btn.onclick = openAdminModal;
+      actionsBar.appendChild(btn);
+    }
+    openAdminModal();
+  }
+}
+
+document.addEventListener("keydown", function (event) {
+  if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "a") {
+    event.preventDefault();
+    openAdminModal();
+  }
+});
 
 function renderAll() {
   renderTeacherProfile();
@@ -533,42 +581,7 @@ function renderAll() {
   renderArticles();
 }
 
-document.addEventListener("DOMContentLoaded", renderAll);// إظهار زر الإدارة وفتح النافذة فقط عند الدخول عبر الرابط الخاص (?admin=1)
-function initAdminAccessByUrl() {
-  const params = new URLSearchParams(window.location.search);
-  const isAdminLink = params.get("admin") === "1";
-
-  if (isAdminLink) {
-    const actionsBar = document.querySelector(".topbar-actions");
-    if (actionsBar && !document.getElementById("dynamicAdminBtn")) {
-      const btn = document.createElement("button");
-      btn.id = "dynamicAdminBtn";
-      btn.className = "btn btn-outline btn-sm";
-      btn.textContent = "لوحة الإدارة";
-      btn.onclick = openAdminModal;
-      actionsBar.appendChild(btn);
-    }
-    openAdminModal();
-  }
-}
-
-document.addEventListener("DOMContentLoaded", // إظهار زر الإدارة وفتح النافذة فقط عند الدخول عبر الرابط الخاص (?admin=1)
-function initAdminAccessByUrl() {
-  const params = new URLSearchParams(window.location.search);
-  const isAdminLink = params.get("admin") === "1";
-
-  if (isAdminLink) {
-    const actionsBar = document.querySelector(".topbar-actions");
-    if (actionsBar && !document.getElementById("dynamicAdminBtn")) {
-      const btn = document.createElement("button");
-      btn.id = "dynamicAdminBtn";
-      btn.className = "btn btn-outline btn-sm";
-      btn.textContent = "لوحة الإدارة";
-      btn.onclick = openAdminModal;
-      actionsBar.appendChild(btn);
-    }
-    openAdminModal();
-  }
-}
-
-document.addEventListener("DOMContentLoaded", initAdminAccessByUrl););?admin=1
+document.addEventListener("DOMContentLoaded", function () {
+  renderAll();
+  initAdminAccessByUrl();
+});
