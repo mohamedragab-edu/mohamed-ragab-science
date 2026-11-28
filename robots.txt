@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohamedragab-edu.github.io/mohamed-ragab-science/sitemap.xml
