@@ -533,4 +533,42 @@ function renderAll() {
   renderArticles();
 }
 
-document.addEventListener("DOMContentLoaded", renderAll);?admin=1
+document.addEventListener("DOMContentLoaded", renderAll);// إظهار زر الإدارة وفتح النافذة فقط عند الدخول عبر الرابط الخاص (?admin=1)
+function initAdminAccessByUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const isAdminLink = params.get("admin") === "1";
+
+  if (isAdminLink) {
+    const actionsBar = document.querySelector(".topbar-actions");
+    if (actionsBar && !document.getElementById("dynamicAdminBtn")) {
+      const btn = document.createElement("button");
+      btn.id = "dynamicAdminBtn";
+      btn.className = "btn btn-outline btn-sm";
+      btn.textContent = "لوحة الإدارة";
+      btn.onclick = openAdminModal;
+      actionsBar.appendChild(btn);
+    }
+    openAdminModal();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", // إظهار زر الإدارة وفتح النافذة فقط عند الدخول عبر الرابط الخاص (?admin=1)
+function initAdminAccessByUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const isAdminLink = params.get("admin") === "1";
+
+  if (isAdminLink) {
+    const actionsBar = document.querySelector(".topbar-actions");
+    if (actionsBar && !document.getElementById("dynamicAdminBtn")) {
+      const btn = document.createElement("button");
+      btn.id = "dynamicAdminBtn";
+      btn.className = "btn btn-outline btn-sm";
+      btn.textContent = "لوحة الإدارة";
+      btn.onclick = openAdminModal;
+      actionsBar.appendChild(btn);
+    }
+    openAdminModal();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", initAdminAccessByUrl););?admin=1
