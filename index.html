@@ -3,484 +3,140 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة الأستاذ محمد رجب الطوخي | الفيزياء والعلوم والتحصيلي</title>
+  <title>الأستاذ محمد رجب الطوخي | منصة الفيزياء والعلوم والكيمياء والتحصيلي</title>
+  <meta name="description" content="المنصة التعليمية للأستاذ محمد رجب الطوخي — شرح الفيزياء والعلوم والكيمياء وعلم البيئة والتحصيلي، حصص أونلاين وحضوري، مكتبة دروس مجانية ومدفوعة، ونظام حجز متكامل." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
+  <!-- غطاء القائمة الجانبية على الشاشات الصغيرة -->
+  <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+  <!-- القائمة الجانبية (14 قسماً) -->
+  <aside id="sidebar" class="sidebar" aria-label="القائمة الجانبية">
+    <div class="sidebar-header">
+      <div>
+        <strong style="font-size:16px;">الأستاذ محمد رجب الطوخي</strong>
+        <div style="font-size:12px; opacity:0.8;">منصة الفيزياء والعلوم</div>
+      </div>
+      <button class="btn btn-sm btn-outline" onclick="toggleSidebar(false)" aria-label="إغلاق القائمة">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="sidebar-link active" data-target="hero" onclick="navigateTo('hero')">1. الرئيسية والتعريف</button>
+      <button class="sidebar-link" data-target="about" onclick="navigateTo('about')">2. السيرة والخبرة والمنهجية</button>
+      <button class="sidebar-link" data-target="library" onclick="navigateTo('library')">3. المكتبة التعليمية والوحدات</button>
+      <button class="sidebar-link" data-target="packages" onclick="navigateTo('packages')">4. الاشتراكات والباقات</button>
+      <button class="sidebar-link" data-target="booking" onclick="navigateTo('booking')">5. حجز الحصص والاستفسارات</button>
+      <button class="sidebar-link" data-target="wonders" onclick="navigateTo('wonders')">6. عجائب الفيزياء والظواهر</button>
+      <button class="sidebar-link" data-target="scientists" onclick="navigateTo('scientists')">7. العلماء العرب والمسلمون</button>
+      <button class="sidebar-link" data-target="articles" onclick="navigateTo('articles')">8. المقالات والتجارب والمحاضرات</button>
+      <button class="sidebar-link" data-target="achievements" onclick="navigateTo('achievements')">9. الإنجازات والأثر التعليمي</button>
+      <button class="sidebar-link" data-target="works" onclick="navigateTo('works')">10. المؤلفات والأدلة والملخصات</button>
+      <button class="sidebar-link" data-target="teacheron" onclick="navigateTo('teacheron')">11. ملف المعلم على TeacherOn</button>
+      <button class="sidebar-link" data-target="faq" onclick="navigateTo('faq')">12. الأسئلة الشائعة</button>
+      <button class="sidebar-link" data-target="contact" onclick="navigateTo('contact')">13. التواصل المباشر</button>
+      <button class="sidebar-link" data-target="policies" onclick="navigateTo('policies')">14. السياسات والخصوصية</button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-primary btn-sm" style="width:100%;" onclick="toggleSidebar(false); openAdminModal();">دخول لوحة الإدارة</button>
+    </div>
+  </aside>
+
   <!-- الشريط العلوي -->
   <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-wrap">
-        <button class="menu-toggle" onclick="toggleSidebar()" aria-label="فتح القائمة الجانبية">☰</button>
-        <div>
-          <div class="brand-title">الأستاذ محمد رجب الطوخي</div>
-          <span class="brand-sub">منصة الفيزياء والعلوم والتحصيلي التفاعلية</span>
-        </div>
+    <div class="container topbar-inner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="btn btn-outline btn-sm" onclick="toggleSidebar()" aria-label="فتح القائمة">☰ القائمة</button>
+        <a href="#hero" class="brand-title" onclick="navigateTo('hero'); return false;">الأستاذ محمد رجب الطوخي</a>
       </div>
       <div class="topbar-actions">
         <a class="btn btn-wa btn-sm dynamic-wa-link" href="https://wa.me/966548097160" target="_blank" rel="noopener">واتساب</a>
         <button class="btn btn-primary btn-sm" onclick="navigateTo('booking')">احجز حصتك</button>
+        <button class="btn btn-outline btn-sm" onclick="openAdminModal()">لوحة الإدارة</button>
       </div>
     </div>
   </header>
 
-  <!-- القائمة الجانبية الاحترافية (14 قسماً) -->
-  <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
-  <aside id="sidebar" class="sidebar" aria-label="القائمة الرئيسية">
-    <div class="sidebar-header">
-      <strong>أقسام المنصة التعليمية</strong>
-      <button class="sidebar-close" onclick="toggleSidebar(false)">✕</button>
-    </div>
-    <nav class="sidebar-nav">
-      <a href="#home" class="sidebar-link active" data-target="home" onclick="navigateTo('home'); return false;">1. الرئيسية</a>
-      <a href="#about" class="sidebar-link" data-target="about" onclick="navigateTo('about'); return false;">2. من أنا؟</a>
-      <a href="#achievements" class="sidebar-link" data-target="achievements" onclick="navigateTo('achievements'); return false;">3. الخبرات والإنجازات</a>
-      <a href="#library" class="sidebar-link" data-target="library" onclick="navigateTo('library'); return false;">4. المكتبة التعليمية</a>
-      <a href="#videos" class="sidebar-link" data-target="videos" onclick="navigateTo('videos'); return false;">5. الفيديوهات</a>
-      <a href="#lectures" class="sidebar-link" data-target="lectures" onclick="navigateTo('lectures'); return false;">6. المحاضرات السابقة</a>
-      <a href="#curriculum" class="sidebar-link" data-target="curriculum" onclick="navigateTo('curriculum'); return false;">7. المناهج والوحدات الدراسية</a>
-      <a href="#articles" class="sidebar-link" data-target="articles" onclick="navigateTo('articles'); return false;">8. المقالات العلمية</a>
-      <a href="#wonders" class="sidebar-link" data-target="wonders" onclick="navigateTo('wonders'); return false;">9. أسرار وعجائب الفيزياء</a>
-      <a href="#scientists" class="sidebar-link" data-target="scientists" onclick="navigateTo('scientists'); return false;">10. الفيزيائيون والعلماء العرب</a>
-      <a href="#experiments" class="sidebar-link" data-target="experiments" onclick="navigateTo('experiments'); return false;">11. التجارب والأنشطة العملية</a>
-      <a href="#packages" class="sidebar-link" data-target="packages" onclick="navigateTo('packages'); return false;">12. الاشتراكات والباقات</a>
-      <a href="#booking" class="sidebar-link" data-target="booking" onclick="navigateTo('booking'); return false;">13. احجز حصتك</a>
-      <a href="#contact" class="sidebar-link" data-target="contact" onclick="navigateTo('contact'); return false;">14. تواصل معنا</a>
-    </nav>
-    <div class="sidebar-footer">
-      <button class="btn btn-primary" style="width:100%;" onclick="toggleSidebar(false); openAdminModal();">دخول لوحة الإدارة</button>
-    </div>
-  </aside>
-
-  <!-- 1. الرئيسية + الرسم ثلاثي الأبعاد للذرة -->
-  <section id="home" class="hero">
-    <div class="hero-grid">
-      <div>
-        <span class="hero-badge">خبرة 16 سنة في التدريس التفاعلي التطبيقي</span>
-        <h1>منصة الأستاذ محمد رجب الطوخي للفيزياء والعلوم</h1>
-        <p>نجمع بين قوة المحتوى العلمي، وبساطة الشرح التطبيقي، والتكنولوجيا الحديثة لتأهيل الطلاب من أول متوسط وحتى المرحلة الجامعية والاختبار التحصيلي.</p>
-        <div class="hero-cta">
-          <button class="btn btn-primary" onclick="navigateTo('library')">استكشف المكتبة التعليمية</button>
-          <a class="btn btn-wa dynamic-wa-link" href="https://wa.me/966548097160" target="_blank" rel="noopener">طلب حصة أونلاين أو حضوري</a>
-          <a class="btn btn-outline dynamic-teacheron-link" href="http://teacheron.com/tutor/farq" target="_blank" rel="noopener">ملفي على TeacherOn</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-box"><strong>+16</strong><span>سنة خبرة تعليمية</span></div>
-          <div class="stat-box"><strong>5</strong><span>مسارات علمية متخصصة</span></div>
-          <div class="stat-box"><strong>100%</strong><span>شرح تفاعلي تطبيقي</span></div>
-        </div>
-      </div>
-
-      <!-- عنصر بصري ثلاثي الأبعاد للذرة والمدارات -->
-      <div class="atom-stage" aria-hidden="true">
-        <div class="atom-3d">
-          <div class="nucleus"></div>
-          <div class="orbit"><div class="electron"></div></div>
-          <div class="orbit"><div class="electron"></div></div>
-          <div class="orbit"><div class="electron"></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2 & 3. من أنا؟ والخبرات والإنجازات -->
-  <section id="about" class="section">
-    <div class="section-head">
-      <div>
-        <h2>الملف التعريفي والخبرات التعليمية</h2>
-        <p>نبذة عن المعلم، فلسفة التدريس، ومساحات مخصصة للشهادات والأعمال</p>
-      </div>
-    </div>
-
-    <div class="card profile-card">
-      <div class="profile-avatar-box">
-        <img id="teacherAvatarImg" class="profile-avatar" src="" alt="صورة الأستاذ محمد رجب الطوخي" />
-        <h3 id="teacherNameDisplay">أ. محمد رجب الطوخي</h3>
-        <p id="teacherTitleDisplay" style="font-size:13px; color:#dbeafe; margin-top:6px;"></p>
-        <div style="margin-top:14px;">
-          <a class="btn btn-primary btn-sm dynamic-teacheron-link" href="http://teacheron.com/tutor/farq" target="_blank" rel="noopener">تقييماتي على TeacherOn</a>
-        </div>
-      </div>
-
-      <div>
-        <h3 style="color:var(--primary-dark); margin-bottom:8px;">نبذة تعريفية</h3>
-        <p id="teacherBioDisplay"></p>
-
-        <div class="grid-2" style="margin-top:16px;">
-          <div style="background:#f8fafc; padding:14px; border-radius:10px; border:1px solid var(--border);">
-            <strong style="color:var(--primary);">التخصص والمراحل المستهدفة</strong>
-            <p id="teacherSpecialtiesDisplay" style="font-size:14px; margin-top:6px;"></p>
-          </div>
-          <div style="background:#f8fafc; padding:14px; border-radius:10px; border:1px solid var(--border);">
-            <strong style="color:var(--primary);">فلسفة التدريس وأسلوب الشرح</strong>
-            <p id="teacherPhilosophyDisplay" style="font-size:14px; margin-top:6px;"></p>
-          </div>
-        </div>
-
-        <div id="achievements" class="grid-2" style="margin-top:16px;">
-          <div>
-            <strong style="font-size:14px; color:var(--primary-dark);">الإنجازات والشهادات (قابلة للتحرير)</strong>
-            <div id="teacherAchievementsBox" class="editable-placeholder"></div>
-          </div>
-          <div>
-            <strong style="font-size:14px; color:var(--primary-dark);">نماذج الأعمال والأنشطة التعليمية</strong>
-            <div id="teacherWorksBox" class="editable-placeholder"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 & 7. المكتبة التعليمية والمناهج والوحدات -->
-  <section id="library" class="section">
-    <div id="curriculum"></div>
-    <div class="section-head">
-      <div>
-        <h2>المكتبة التعليمية والمناهج الدراسية</h2>
-        <p>منظمة حسب المرحلة والمادة والوحدة — مع نظام مرن لتحديد الدروس المجانية والمدفوعة من لوحة الإدارة</p>
-      </div>
-    </div>
-    <div id="libraryFilters" class="filter-bar"></div>
-    <div id="libraryContainer"></div>
-  </section>
-
-  <!-- 5 & 6. الفيديوهات والمحاضرات السابقة -->
-  <section id="videos" class="section">
-    <div id="lectures"></div>
-    <div class="section-head">
-      <div>
-        <h2>الفيديو التعريفي والمحاضرات المسجلة</h2>
-        <p>نماذج من الشرح التفاعلي وتبسيط القوانين العلمية</p>
-      </div>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <h3 style="color:var(--primary-dark); margin-bottom:10px;">الفيديو التعريفي للأستاذ محمد رجب الطوخي</h3>
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/sBpHqzUyIbI" allowfullscreen></iframe>
-        </div>
-      </div>
-      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+  <main>
+    <!-- 1. الرئيسية والتعريف -->
+    <section id="hero" class="section hero-section">
+      <div class="container hero-grid">
         <div>
-          <span class="badge badge-free">أرشيف المحاضرات</span>
-          <h3 style="color:var(--primary-dark); margin-top:10px;">المحاضرات السابقة والتدريبات المحاكية</h3>
-          <p style="font-size:14px; color:var(--text-muted); margin-top:8px;">يمكن للمشتركين الوصول إلى تسجيلات المحاضرات السابقة وملفات الشرح PDF، كما يمكن للمعلم إضافة روابط YouTube أو ملفات فيديو جديدة من لوحة الإدارة.</p>
-        </div>
-        <div class="editable-placeholder">مساحة لإضافة قائمة المحاضرات المسجلة الأحدث عبر لوحة الإدارة.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8 & 11. المقالات العلمية والتجارب العملية -->
-  <section id="articles" class="section">
-    <div id="experiments"></div>
-    <div class="section-head">
-      <div>
-        <h2>المقالات العلمية والتجارب والأنشطة العملية</h2>
-        <p>ابحث وصفِّ المحتوى حسب التصنيف التعليمي أو العلمي</p>
-      </div>
-      <input id="articleSearchInput" class="form-control" style="max-width:260px;" placeholder="ابحث في المقالات والتجارب..." oninput="renderArticles()" />
-    </div>
-    <div id="articleFilters" class="filter-bar"></div>
-    <div id="articlesGrid" class="grid-3"></div>
-  </section>
-
-  <!-- 9. أسرار وعجائب الفيزياء -->
-  <section id="wonders" class="section">
-    <div class="section-head">
-      <div>
-        <h2>أسرار وعجائب الفيزياء والعلوم</h2>
-        <p>ظواهر مدهشة، تجارب منزلية آمنة، وتطبيقات الفيزياء في حياتنا اليومية</p>
-      </div>
-    </div>
-    <div id="wondersGrid" class="grid-3"></div>
-  </section>
-
-  <!-- 10. الفيزيائيون والعلماء العرب -->
-  <section id="scientists" class="section">
-    <div class="section-head">
-      <div>
-        <h2>الفيزيائيون والعلماء العرب</h2>
-        <p>إسهامات العلماء العرب والمسلمين في تأسيس الفيزياء والبصريات والمنهج التجريبي</p>
-      </div>
-    </div>
-    <div id="scientistsGrid" class="grid-3"></div>
-  </section>
-
-  <!-- 12. الاشتراكات والباقات -->
-  <section id="packages" class="section">
-    <div class="section-head">
-      <div>
-        <h2>الاشتراكات والباقات التعليمية</h2>
-        <p>اختر الباقة المناسبة مع حساب تلقائي لقيمة التوفير — جميع الأسعار قابلة للتعديل من لوحة الإدارة</p>
-      </div>
-    </div>
-    <div id="packagesGrid" class="grid-3"></div>
-  </section>
-
-  <!-- 13 & 14. نظام حجز الحصص والتواصل -->
-  <section id="booking" class="section">
-    <div id="contact"></div>
-    <div class="section-head">
-      <div>
-        <h2>احجز حصتك الآن وتواصل معنا</h2>
-        <p>يستقبل فريق الاستقبال طلبك ويصنفه للتواصل السريع وتنسيق الموعد المناسب</p>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <h3 style="color:var(--primary-dark); margin-bottom:14px;">نموذج طلب حصة أو اشتراك</h3>
-        <form onsubmit="handleBookingSubmit(event)">
-          <div class="form-grid">
-            <div class="form-group">
-              <label>اسم الطالب *</label>
-              <input id="bkName" class="form-control" required placeholder="أدخل اسم الطالب" />
-            </div>
-            <div class="form-group">
-              <label>المرحلة الدراسية *</label>
-              <select id="bkStage" class="form-control">
-                <option>المرحلة المتوسطة (أول - ثاني - ثالث)</option>
-                <option>الأول الثانوي</option>
-                <option>الثاني الثانوي</option>
-                <option>الثالث الثانوي / تحصيلي</option>
-                <option>المرحلة الجامعية</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>المادة المطلوبة *</label>
-              <select id="bkSubject" class="form-control">
-                <option>الفيزياء</option>
-                <option>العلوم</option>
-                <option>الكيمياء</option>
-                <option>علم البيئة</option>
-                <option>الاختبار التحصيلي</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>نوع الخدمة المطلوبة *</label>
-              <select id="bkService" class="form-control">
-                <option>حصة أونلاين</option>
-                <option>حصة حضوري</option>
-                <option>مراجعة اختبار / تحصيلي</option>
-                <option>اشتراك منهج كامل</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>الباقة أو الحزمة المختارة</label>
-              <select id="bookingPackage" class="form-control"></select>
-            </div>
-            <div class="form-group">
-              <label>رقم التواصل (واتساب / جوال) *</label>
-              <input id="bkPhone" class="form-control" required placeholder="مثال: 05XXXXXXXX" />
-            </div>
-            <div class="form-group">
-              <label>الدولة *</label>
-              <input id="bkCountry" class="form-control" required value="السعودية" />
-            </div>
-            <div class="form-group">
-              <label>الوقت المناسب للتواصل</label>
-              <input id="bkTime" class="form-control" placeholder="مثال: مساءً من 5 إلى 9" />
-            </div>
-          </div>
-          <div class="form-group" style="margin-top:12px;">
-            <label>ملاحظات إضافية</label>
-            <textarea id="bkNotes" class="form-control" rows="3" placeholder="اذكر الدروس أو الوحدات التي ترغب بالتركيز عليها..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="margin-top:14px; width:100%;">إرسال طلب الحجز</button>
-        </form>
-        <div id="bookingConfirmation" style="display:none;"></div>
-      </div>
-
-      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-          <h3 style="color:var(--primary-dark); margin-bottom:12px;">قنوات التواصل المباشر</h3>
-          <p style="font-size:14px; color:var(--text-muted); margin-bottom:16px;">يمكنك التواصل مباشرة عبر واتساب أو الاتصال الهاتفي أو البريد الإلكتروني، وسيقوم فريق التنسيق بالرد في أقرب وقت.</p>
-          <p style="margin-bottom:10px;"><strong>واتساب مباشر:</strong> <span id="waNumberText" dir="ltr">00966548097160</span></p>
-          <p style="margin-bottom:10px;"><strong>الاتصال الهاتفي:</strong> <span id="phoneNumberText" dir="ltr">00966548097160</span></p>
-          <p style="margin-bottom:16px;"><strong>البريد الإلكتروني:</strong> <span id="emailText" dir="ltr">contact@mohamed-ragab-edu.com</span></p>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <a class="btn btn-wa dynamic-wa-link" href="https://wa.me/966548097160" target="_blank" rel="noopener">تواصل فوري عبر واتساب</a>
-          <a class="btn btn-dark dynamic-teacheron-link" href="http://teacheron.com/tutor/farq" target="_blank" rel="noopener">ملف المعلم والتقييمات على TeacherOn</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- نافذة معاينة الدرس المجاني -->
-  <div id="lessonModal" class="modal">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 id="lessonModalTitle" style="color:var(--primary-dark);"></h3>
-        <button class="btn btn-sm" onclick="closeLessonModal()">✕ إغلاق</button>
-      </div>
-      <p id="lessonModalSummary" style="font-size:14px; color:var(--text-muted); margin-bottom:8px;"></p>
-      <p id="lessonModalMeta" style="font-size:12px; color:var(--primary); font-weight:700; margin-bottom:14px;"></p>
-      <div id="lessonModalVideo"></div>
-    </div>
-  </div>
-
-  <!-- نافذة لوحة تحكم الإدارة (محمية بصلاحيات متعددة) -->
-  <div id="adminModal" class="modal">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px;">
-        <h3 style="color:var(--primary-dark);">لوحة إدارة المنصة التعليمية</h3>
-        <button class="btn btn-sm" onclick="closeAdminModal()">✕ إغلاق</button>
-      </div>
-
-      <!-- شاشة تسجيل الدخول -->
-      <div id="adminLoginScreen">
-        <p style="font-size:14px; color:var(--text-muted); margin-bottom:14px;">
-          اختر مستوى الصلاحية للدخول إلى لوحة الإدارة (في البيئة الإنتاجية يتم ربط هذا النموذج بمصادقة <strong>Supabase Auth</strong> الحقيقية):
-        </p>
-        <form onsubmit="handleAdminLogin(event)" style="max-width:420px; margin:auto;">
-          <div class="form-group" style="margin-bottom:12px;">
-            <label>الدور الوظيفي</label>
-            <select id="adminRoleSelect" class="form-control">
-              <option value="admin">المدير الرئيسي (صلاحيات كاملة)</option>
-              <option value="reception">فريق الاستقبال (إدارة الطلبات فقط)</option>
-              <option value="editor">المحرر التعليمي (إدارة الدروس والمحتوى)</option>
-            </select>
-          </div>
-          <div class="form-group" style="margin-bottom:14px;">
-            <label>رمز الدخول التجريبي</label>
-            <input id="adminPassInput" type="password" class="form-control" placeholder="أدخل 4 أرقام أو أحرف للتجربة" required />
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">دخول لوحة التحكم</button>
-        </form>
-      </div>
-
-      <!-- واجهة لوحة التحكم بعد الدخول -->
-      <div id="adminDashboardScreen" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#f1f5f9; padding:10px 14px; border-radius:10px; margin-bottom:14px;">
-          <strong id="loggedAdminInfo" style="font-size:13px; color:var(--primary-dark);"></strong>
-          <button class="btn btn-sm" style="background:#fee2e2; color:#991b1b;" onclick="logoutAdmin()">تسجيل خروج</button>
-        </div>
-
-        <div class="admin-tabs">
-          <button class="btn btn-sm btn-dark" data-role-allow="admin,reception" onclick="switchAdminTab('tabBookings')">الطلبات والحجوزات</button>
-          <button class="btn btn-sm btn-dark" data-role-allow="admin,editor" onclick="switchAdminTab('tabLessons')">المكتبة والدروس (مجاني/مدفوع)</button>
-          <button class="btn btn-sm btn-dark" data-role-allow="admin" onclick="switchAdminTab('tabPackages')">الأسعار والباقات</button>
-          <button class="btn btn-sm btn-dark" data-role-allow="admin" onclick="switchAdminTab('tabTeacher')">بيانات المعلم والفريق</button>
-        </div>
-
-        <!-- تبويب الطلبات -->
-        <div id="tabBookings" class="admin-tab-panel" data-role-allow="admin,reception">
-          <h4 style="margin-bottom:10px;">طلبات الطلاب الواردة وتصنيفها</h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>رقم الطلب</th>
-                  <th>الطالب والتواصل</th>
-                  <th>التفاصيل والباقة</th>
-                  <th>حالة الطلب</th>
-                </tr>
-              </thead>
-              <tbody id="adminBookingsBody"></tbody>
-            </table>
+          <span class="hero-tag">خبرة 16 عاماً في التعليم • أونلاين وحضوري</span>
+          <h1 id="teacherNameDisplay" class="hero-title">الأستاذ محمد رجب الطوخي</h1>
+          <p id="teacherTitleDisplay" class="hero-subtitle">معلم الفيزياء والعلوم والكيمياء وعلم البيئة والتحصيلي</p>
+          <p id="teacherBioDisplay" class="hero-desc"></p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;">
+            <button class="btn btn-primary" onclick="navigateTo('library')">تصفح المكتبة التعليمية</button>
+            <button class="btn btn-outline" onclick="navigateTo('booking')">احجز حصة تجريبية أو اشتراكاً</button>
+            <a class="btn btn-wa dynamic-wa-link" href="https://wa.me/966548097160" target="_blank" rel="noopener">تواصل عبر واتساب</a>
           </div>
         </div>
-
-        <!-- تبويب الدروس -->
-        <div id="tabLessons" class="admin-tab-panel" data-role-allow="admin,editor" style="display:none;">
-          <h4 style="margin-bottom:10px;">إضافة درس أو وحدة جديدة</h4>
-          <form onsubmit="handleAddLesson(event)" style="background:#f8fafc; padding:14px; border-radius:10px; margin-bottom:16px;">
-            <div class="form-grid">
-              <div class="form-group">
-                <label>المادة</label>
-                <select id="newLessonCourseSelect" class="form-control"></select>
-              </div>
-              <div class="form-group">
-                <label>اسم الوحدة</label>
-                <input id="newLessonUnitTitle" class="form-control" required placeholder="مثال: الوحدة الأولى: الحركة" />
-              </div>
-              <div class="form-group">
-                <label>عنوان الدرس</label>
-                <input id="newLessonTitle" class="form-control" required placeholder="مثال: الدرس الأول: السرعة" />
-              </div>
-              <div class="form-group">
-                <label>مدة المحاضرة</label>
-                <input id="newLessonDuration" class="form-control" placeholder="45 دقيقة" />
-              </div>
-              <div class="form-group">
-                <label>حالة الدرس</label>
-                <select id="newLessonFree" class="form-control">
-                  <option value="true">مجاني</option>
-                  <option value="false">مدفوع</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>رابط الفيديو (YouTube Embed)</label>
-                <input id="newLessonVideo" class="form-control" placeholder="https://www.youtube.com/embed/..." />
-              </div>
-            </div>
-            <div class="form-group" style="margin-top:8px;">
-              <label>وصف مختصر للدرس</label>
-              <input id="newLessonSummary" class="form-control" required />
-            </div>
-            <button type="submit" class="btn btn-primary btn-sm" style="margin-top:10px;">إضافة الدرس للمكتبة</button>
-          </form>
-
-          <h4 style="margin-bottom:10px;">التحكم في الدروس الحالية (تحويل مجاني / مدفوع)</h4>
-          <div id="adminLessonsList"></div>
-        </div>
-
-        <!-- تبويب الباقات -->
-        <div id="tabPackages" class="admin-tab-panel" data-role-allow="admin" style="display:none;">
-          <h4 style="margin-bottom:10px;">تعديل أسعار الباقات وصلاحيتها (الحفظ فوري)</h4>
-          <div id="adminPackagesList"></div>
-        </div>
-
-        <!-- تبويب المعلم والفريق -->
-        <div id="tabTeacher" class="admin-tab-panel" data-role-allow="admin" style="display:none;">
-          <h4 style="margin-bottom:10px;">تعديل بيانات المعلم وصورته</h4>
-          <form onsubmit="handleSaveTeacherSettings(event)" style="margin-bottom:18px;">
-            <div class="form-grid">
-              <div class="form-group"><label>الاسم</label><input id="admTeacherName" class="form-control" /></div>
-              <div class="form-group"><label>المسمى</label><input id="admTeacherTitle" class="form-control" /></div>
-              <div class="form-group"><label>رابط الصورة الشخصية</label><input id="admTeacherAvatar" class="form-control" /></div>
-              <div class="form-group"><label>رقم واتساب (صيغة دولية بدون +)</label><input id="admTeacherWa" class="form-control" /></div>
-            </div>
-            <div class="form-group" style="margin-top:8px;"><label>النبذة التعريفية</label><textarea id="admTeacherBio" class="form-control" rows="2"></textarea></div>
-            <div class="form-group" style="margin-top:8px;"><label>الإنجازات والشهادات</label><textarea id="admTeacherAchievements" class="form-control" rows="2"></textarea></div>
-            <button type="submit" class="btn btn-primary btn-sm" style="margin-top:10px;">حفظ التعديلات</button>
-          </form>
-
-          <h4 style="margin-bottom:8px;">صلاحيات فريق العمل والإدارة</h4>
-          <div id="adminTeamList"></div>
+        <div class="hero-visual">
+          <img id="teacherAvatarImg" src="" alt="الأستاذ محمد رجب الطوخي" class="teacher-avatar" />
+          <div id="teacherSpecialtiesDisplay" class="specialties-box"></div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- التذييل -->
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <strong style="color:#fff; font-size:18px;">منصة الأستاذ محمد رجب الطوخي</strong>
-        <p style="font-size:13px; margin-top:8px;">منصة تعليمية متخصصة في الفيزياء والعلوم والكيمياء وعلم البيئة وتأهيل الاختبار التحصيلي.</p>
+    <!-- 2. السيرة والخبرة والمنهجية -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">السيرة والخبرة والمنهجية العلمية</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>منهجية الشرح والتبسيط</h3>
+            <p id="teacherPhilosophyDisplay" style="margin-top:10px; color:var(--text-muted);"></p>
+          </div>
+          <div class="card">
+            <h3>تنوع أساليب التدريس</h3>
+            <ul style="padding-right:18px; margin-top:10px; color:var(--text-muted);">
+              <li style="margin-bottom:8px;">حصص تفاعلية مباشرة أونلاين للطلاب في مختلف المناطق.</li>
+              <li style="margin-bottom:8px;">حصص حضورية منظمة مع متابعة فردية وتدريبات تطبيقية.</li>
+              <li style="margin-bottom:8px;">تأسيس متين وتدريب مكثف لاختبار التحصيلي وحل التجميعات بفهم عميق.</li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div>
-        <strong style="color:#fff;">روابط سريعة</strong>
-        <p style="font-size:13px; margin-top:8px;">
-          <a href="#library" onclick="navigateTo('library'); return false;">المكتبة التعليمية</a> •
-          <a href="#packages" onclick="navigateTo('packages'); return false;">الباقات</a> •
-          <a href="#booking" onclick="navigateTo('booking'); return false;">احجز حصتك</a>
-        </p>
-      </div>
-      <div>
-        <strong style="color:#fff;">التواصل المباشر</strong>
-        <p style="font-size:13px; margin-top:8px;">واتساب: <span dir="ltr">00966548097160</span></p>
-        <p style="font-size:13px;"><a class="dynamic-teacheron-link" href="http://teacheron.com/tutor/farq" target="_blank" rel="noopener">teacheron.com/tutor/farq</a></p>
-      </div>
-    </div>
-    <p style="text-align:center; font-size:13px; margin-top:20px;">© 2026 منصة الأستاذ محمد رجب الطوخي — جميع الحقوق محفوظة</p>
-  </footer>
+    </section>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+    <!-- 3. المكتبة التعليمية والوحدات -->
+    <section id="library" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">المكتبة التعليمية والوحدات والدروس</h2>
+        <p class="section-subtitle">دروس مجانية للمشاهدة المباشرة ودروس مخصصة للمشتركين منظمة حسب المواد والوحدات.</p>
+        <div id="libraryFilters" class="filters-bar"></div>
+        <div id="libraryContainer"></div>
+      </div>
+    </section>
+
+    <!-- 4. الاشتراكات والباقات -->
+    <section id="packages" class="section">
+      <div class="container">
+        <h2 class="section-title">الاشتراكات والباقات</h2>
+        <p class="section-subtitle">اختر الباقة المناسبة لهدفك الدراسي مع حساب تلقائي للتوفير والمزايا.</p>
+        <div id="packagesGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 5. حجز الحصص والاستفسارات -->
+    <section id="booking" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">حجز الحصص والاستفسارات</h2>
+        <p class="section-subtitle">سجّل بياناتك لتأكيد موعد الحصة أو الاشتراك ومتابعة الطلب عبر فريق الاستقبال وواتساب.</p>
+        <div class="card" style="max-width:780px; margin:0 auto;">
+          <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="bkName">اسم الطالب / ولي الأمر</label>
+                <input id="bkName" class="form-control" type="text" required placeholder="مثال: عبدالله محمد" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bkPhone">رقم الجوال / واتساب</label>
+                <input id="bkPhone" class="form-control" type="tel" required placeholder="05xxxxxxxx" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bkStage">المرحلة الدراسية</label>
