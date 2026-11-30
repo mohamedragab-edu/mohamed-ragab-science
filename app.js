@@ -1,4 +1,10 @@
 const STORAGE_KEY = "mohamed_ragab_platform_v1";
+const ADMIN_PASSWORDS = {
+  admin: "Ragab@2026",
+  reception: "Rec@2026",
+  editor: "Edit@2026"
+};
+
 let platformData = loadPlatformData();
 let currentAdminUser = null;
 let selectedCourseFilter = "all";
@@ -328,19 +334,24 @@ function closeAdminModal() {
 function handleAdminLogin(e) {
   e.preventDefault();
   const role = document.getElementById("adminRoleSelect").value;
-  const pass = document.getElementById("adminPassInput").value;
-  // تنبيه أمني: في بيئة الإنتاج يتم التحقق عبر Supabase Auth وليس كلمة مرور محلية
-  if (!pass || pass.length < 4) {
-    alert("يرجى إدخال رمز الدخول التجريبي (4 أحرف أو أرقام على الأقل).");
+  const pass = document.getElementById("adminPassInput").value.trim();
+  const expectedPass = ADMIN_PASSWORDS[role];
+
+  // تنبيه أمني: التحقق محلي مناسب لواجهة الإدارة الحالية؛ وفي بيئة الإنتاج يُفضّل ربط المصادقة بـ Supabase Auth
+  if (!expectedPass || pass !== expectedPass) {
+    alert("كلمة المرور غير صحيحة للصلاحية المختارة.");
     return;
   }
+
   const userObj = platformData.team.find(m => m.role === role) || platformData.team[0];
   currentAdminUser = userObj;
+  document.getElementById("adminPassInput").value = "";
   renderAdminView();
 }
 
 function logoutAdmin() {
   currentAdminUser = null;
+  document.getElementById("adminPassInput").value = "";
   renderAdminView();
 }
 
